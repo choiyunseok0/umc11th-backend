@@ -10,3 +10,7 @@ spring:
 jwt:
   secret: ${JWT_SECRET}
   access-expiration: ${JWT_ACCESS_EXPIRATION:3600}
+
+app:
+  # 여러 Origin은 쉼표로 구분합니다. 경로와 끝의 /는 제외합니다.
+  frontend-origins: ${FRONTEND_ORIGIN:http://localhost:5173}
