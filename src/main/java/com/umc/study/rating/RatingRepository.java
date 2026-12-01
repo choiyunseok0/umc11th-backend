@@ -40,6 +40,12 @@ public class RatingRepository {
             .stream().findFirst();
     }
 
+    java.util.List<RatingResponse> findAllByMemberId(long memberId) {
+        return jdbc.query("SELECT rating_id, member_id, movie_id, score, comment FROM rating WHERE member_id = ? ORDER BY rating_id DESC",
+            (rs, row) -> new RatingResponse(rs.getLong("rating_id"), rs.getLong("member_id"),
+                rs.getLong("movie_id"), rs.getInt("score"), rs.getString("comment")), memberId);
+    }
+
     void update(long ratingId, UpdateRatingRequest request) {
         jdbc.update("UPDATE rating SET score = ?, comment = ? WHERE rating_id = ?",
             request.score(), request.comment(), ratingId);

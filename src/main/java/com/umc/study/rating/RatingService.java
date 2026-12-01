@@ -19,6 +19,13 @@ public class RatingService {
         return new RatingResponse(ratingId, memberId, request.movieId(), request.score(), request.comment());
     }
 
+    public java.util.List<RatingResponse> findAllByMemberId(long memberId) {
+        if (!repository.memberExists(memberId)) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "MEMBER404_1", "존재하지 않는 회원입니다.");
+        }
+        return repository.findAllByMemberId(memberId);
+    }
+
     @Transactional
     public RatingResponse update(long memberId, long ratingId, UpdateRatingRequest request) {
         var rating = requireOwner(memberId, ratingId);
