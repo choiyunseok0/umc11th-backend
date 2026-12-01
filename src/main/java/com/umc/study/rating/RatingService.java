@@ -15,7 +15,12 @@ public class RatingService {
         if (!repository.memberExists(memberId)) {
             throw new ApiException(HttpStatus.NOT_FOUND, "MEMBER404_1", "존재하지 않는 회원입니다.");
         }
-        long ratingId = repository.insert(memberId, request);
+        long ratingId;
+        try {
+            ratingId = repository.insert(memberId, request);
+        } catch (org.springframework.dao.DuplicateKeyException error) {
+            throw new ApiException(HttpStatus.CONFLICT, "RATING409_1", "이미 이 영화에 평점을 남겼습니다.");
+        }
         return new RatingResponse(ratingId, memberId, request.movieId(), request.score(), request.comment());
     }
 
