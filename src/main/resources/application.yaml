@@ -1,11 +1,11 @@
 spring:
   application:
     name: umc-study
-
-  datasource:
-    url: ${DB_URL}
-    username: ${DB_USER}
-    password: ${DB_PW}
+  profiles:
+    default: local
+  sql:
+    init:
+      mode: never # 테이블 생성/변경은 준비한 SQL로 직접 수행합니다.
 
 jwt:
   secret: ${JWT_SECRET}

@@ -1,0 +1,14 @@
+# EC2에서 SPRING_PROFILES_ACTIVE=prod로 실행합니다.
+server:
+  address: 0.0.0.0
+  port: ${SERVER_PORT:8080}
+
+spring:
+  datasource:
+    # RDS 주소를 포함한 JDBC URL을 실행 환경에서 전달합니다.
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PW}
+  sql:
+    init:
+      mode: never # 운영 DB의 스키마를 앱 시작 시 자동 변경하지 않습니다.

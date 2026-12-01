@@ -1,0 +1,9 @@
+# 프로필 미지정 시 로컬 설정을 사용합니다.
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/umc11th}
+    username: ${DB_USER}
+    password: ${DB_PW}
