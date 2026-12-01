@@ -17,6 +17,10 @@ public class AuthInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
+        // 브라우저의 CORS 사전 요청에는 토큰이 실리지 않습니다.
+        if (org.springframework.web.cors.CorsUtils.isPreFlightRequest(request)) {
+            return true;
+        }
         String header = request.getHeader(HttpHeaders.AUTHORIZATION);
         if (header == null || header.isBlank()) {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "AUTH401_2", "로그인이 필요한 요청입니다.");
